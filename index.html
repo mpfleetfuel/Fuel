@@ -46,7 +46,8 @@ if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(PORTAL.trim()
   direct.href = url;
   app.src = url;
   app.addEventListener("load", () => setTimeout(() => wait.classList.add("gone"), 400));
-  setTimeout(() => { if (!wait.classList.contains("gone")) { msg.textContent = "Taking longer than usual. Check the internet, or open it directly:"; direct.hidden = false; } }, 15000);
+  setTimeout(() => { if (!wait.classList.contains("gone")) msg.textContent = "Still opening. A weak signal can take up to a minute, please wait..."; }, 12000);
+  setTimeout(() => { if (!wait.classList.contains("gone")) { msg.textContent = "Very slow internet. Keep waiting, or tap below to try again."; direct.textContent = "Try again"; direct.href = "#"; direct.onclick = e => { e.preventDefault(); location.reload(); }; direct.hidden = false; } }, 45000);
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
